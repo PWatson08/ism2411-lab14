@@ -1,2 +1,6 @@
-# ism2411-lab14
-lab 14
+# ism2411-lab14 - Clean A Messy Sales CSV
+Patrick Watson
+
+```
+python3 clean.py
+```
