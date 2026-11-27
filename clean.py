@@ -42,6 +42,7 @@ df = df.dropna(subset=["order_id", "order_date"])
 mean = df["quantity_sold"].mean()
 df["quantity_sold"] = df["quantity_sold"].fillna(mean)
 print(df.isnull().sum()) #can see that quantity_sold has no missing values now
+print(f"After: {df.shape}")
 
 print("---Exercise 4---")
 
