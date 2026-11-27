@@ -39,4 +39,17 @@ print(df.duplicated().sum()) # check for duplicates
 df = df.drop_duplicates() #drop the duplicate rows
 print(f"After: {df.shape}")
 
+print("---Exercise 6---")
+print(df.describe())
+#Two statistics that are suspicious is the very high negative unit price and the maximum quantity sold.
+# The negative unit price is likely a refunded item, and the negative amount shows what is owed back to the customer. So, we'll keep that row in the dataset 
+# The maximum quantity sold is likely a data entry error or placeholder, as it is unlikely that a customer would purchase that many items at once.
+df = df[df["quantity_sold"] != 9999] #remove the row with quantity sold of 9999 because its placeholders not a real order.
+print(df.shape)
 
+print("---Exercise 7---")
+df.to_csv("data/clean_sales.csv", index=False)
+check = pd.read_csv("data/clean_sales.csv")
+check.info()
+check = pd.read_csv("data/clean_sales.csv", parse_dates=["order_date"])
+check.info()
